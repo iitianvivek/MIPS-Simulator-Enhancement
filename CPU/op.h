@@ -267,6 +267,9 @@ OP("ei", Y_EI_OP, I1t_TYPE_INST, 0x41606020)       /* MIPS32 Rev 2 */
 OP("eret", Y_ERET_OP, NOARG_TYPE_INST, 0x42000018) /* MIPS32 */
 OP("ext", Y_EXT_OP, FP_R2ds_TYPE_INST, 0x7c000000) /* MIPS32 Rev 2 */
 
+/* Custom Hardware Image Filter Unit */
+OP("filt", Y_FILT_OP, R2st_TYPE_INST, 0x0000001d)
+
 OP("floor.l.d", Y_FLOOR_L_D_OP, FP_R2ds_TYPE_INST,
    0x4620000b) /* MIPS32 Rev 2 */
 OP("floor.l.s", Y_FLOOR_L_S_OP, FP_R2ds_TYPE_INST,
@@ -327,6 +330,9 @@ OP("mfhc1", Y_MFHC1_OP, FP_R2ts_TYPE_INST, 0x44600000) /* MIPS32 Rev 2 */
 OP("mfhc2", Y_MFHC2_OP, R2td_TYPE_INST, 0x48600000)    /* MIPS32 Rev 2 */
 OP("mfhi", Y_MFHI_OP, R1d_TYPE_INST, 0x00000010)
 OP("mflo", Y_MFLO_OP, R1d_TYPE_INST, 0x00000012)
+
+/* */
+OP("mod", Y_MOD_OP, R3_TYPE_INST, 0x0000001c)
 
 OP("mov.d", Y_MOV_D_OP, FP_R2ds_TYPE_INST, 0x46200006)
 OP("mov.ps", Y_MOV_PS_OP, FP_R2ds_TYPE_INST, 0x46c00006) /* MIPS32 Rev 2 */

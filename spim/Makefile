@@ -116,7 +116,7 @@ LEXCFLAGS += -O $(CXXFLAGS)
 
 
 OBJS = spim.o spim-utils.o run.o mem.o inst.o data.o sym-tbl.o parser_yacc.o lex.yy.o \
-       syscall.o display-utils.o string-stream.o
+       syscall.o display-utils.o string-stream.o mod_unit.o filter_unit.o
 
 
 spim:   $(OBJS)

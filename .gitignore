@@ -1,0 +1,30 @@
+# Compiled object files
+*.o
+*.exe
+*.out
+
+# Qt generated files
+.qmake.cache
+.qmake.stash
+QtSpim/Makefile
+QtSpim/QtSpim
+QtSpim/moc_*
+QtSpim/ui_*.h
+QtSpim/qrc_*
+QtSpim/help/*.qch
+
+# Generated parser and scanner files
+parser_yacc.cpp
+parser_yacc.h
+scanner_lex.cpp
+lex.yy.cpp
+
+# Compiled SPIM executable
+/spim/spim
+
+# Generated Doxygen documentation
+/html/
+/latex/
+
+# Editor files
+.vscode/

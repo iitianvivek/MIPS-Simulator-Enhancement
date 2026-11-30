@@ -62,6 +62,9 @@
 #include "syscall.h"
 #include "run.h"
 
+#include "mod_unit.h"
+#include "filter_unit.h"
+
 bool force_break =
     false; /* For the execution env. to force an execution break */
 
@@ -260,6 +263,17 @@ bool run_spim(mem_addr initial_PC, int steps_to_run, bool display) {
           break;
         }
 
+        case Y_MOD_OP:
+        // Route the data to our new file. 
+        // We only pass RS and RT. There is no RD (destination) anymore.
+        execute_custom_mod(R[RS(inst)], R[RT(inst)]);
+        break;
+
+        case Y_FILT_OP:
+        // RS holds the base Data Memory address, RT holds bit-width (32, 64, 128)
+        execute_custom_filter((mem_addr)R[RS(inst)], R[RT(inst)]);
+        break;
+
         case Y_ADDI_OP: {
           reg_word vs = R[RS(inst)], imm = (short)IMM(inst);
           reg_word sum = vs + imm;
@@ -432,7 +446,21 @@ bool run_spim(mem_addr initial_PC, int steps_to_run, bool display) {
             HI = (u_reg_word)R[RS(inst)] % (u_reg_word)R[RT(inst)];
           }
           break;
-
+        /*
+        case Y_MOD_OP: {
+          reg_word vs = R[RS(inst)];
+          reg_word vt = R[RT(inst)];
+          
+          Catch division by zero to prevent C++ from crashing
+          if (vt == 0) {
+              run_error("Exception: Division by zero in mod instruction\n");
+              break;
+          }
+          
+          R[RD(inst)] = vs % vt;
+          break;
+        }
+        */
         case Y_ERET_OP: {
           CP0_Status &= ~CP0_Status_EXL; /* Clear EXL bit */
           JUMP_INST(CP0_EPC);            /* Jump to EPC */

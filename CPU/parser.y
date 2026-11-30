@@ -208,6 +208,8 @@
 %token Y_MFHC2_OP
 %token Y_MFHI_OP
 %token Y_MFLO_OP
+%token Y_MOD_OP
+%token Y_FILT_OP
 %token Y_MOV_D_OP
 %token Y_MOV_PS_OP
 %token Y_MOV_S_OP
@@ -1764,7 +1766,7 @@ SHIFTV_OPS_REV2:	Y_ROTRV_OP
 
 /* These binary operations do not have immediate analogues. */
 
-BINARY_OPS:	Y_NOR_OP
+BINARY_OPS:	Y_NOR_OP	
 	;
 
 BINARY_OPS_REV2:	Y_RDHWR_OP
@@ -1811,6 +1813,8 @@ MULT_OPS:	Y_MULT_OP
 	|	Y_MADDU_OP
 	|	Y_MSUB_OP
 	|	Y_MSUBU_OP
+	|	Y_MOD_OP
+	| 	Y_FILT_OP
 	;
 
 MULT_OPS3: Y_MUL_OP

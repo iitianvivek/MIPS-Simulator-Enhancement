@@ -64,6 +64,8 @@ SOURCES += main.cpp\
         ../CPU/string-stream.cpp\
         ../CPU/sym-tbl.cpp\
         ../CPU/syscall.cpp\
+        ../CPU/mod_unit.cpp\
+        ../CPU/filter_unit.cpp\
         spim_support.cpp
 
 
